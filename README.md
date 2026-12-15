@@ -1,6 +1,6 @@
 # Bias-Dependent Detectability and Calibration Transfer of Reported-SOC Manipulation in Battery Digital-Twin Monitoring
 
-A reproducible research framework for a question in battery security monitoring: **when a digital twin flags a manipulated state-of-charge (SOC) report, how much of that decision depends on the twin's own error?**
+A reproducible research framework for a question about battery models themselves: **how large must a discrepancy grow before a digital twin can attribute it to the cell rather than to its own error?**
 
 A battery management system (BMS) reports an SOC it cannot measure directly. A digital twin running alongside it can check that report, but the twin is biased too, and its bias changes with operating conditions. This framework derives how far that bias limits detection, then tests whether detection thresholds calibrated on one set of cells still work on cells, temperature regimes and chemistries they were never calibrated on.
 
