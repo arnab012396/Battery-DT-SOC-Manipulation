@@ -1,0 +1,16 @@
+{
+  "dataset": "PCoE Randomized Battery Usage Data Set",
+  "doi": "10.5281/zenodo.15277374",
+  "landing_page": "https://zenodo.org/records/15277374",
+  "license": "CC BY 4.0 as displayed on the Zenodo record; verify applicable terms and attribution before redistribution",
+  "archives": [
+    {"name":"1. Battery_Uniform_Distribution_Charge_Discharge_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/1.%20Battery_Uniform_Distribution_Charge_Discharge_DataSet_2Post.zip?download=1","size_mb":446.4,"md5":"4c140b2223fbd31c5f17f6c4ff470d9e"},
+    {"name":"2. Battery_Uniform_Distribution_Discharge_Room_Temp_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/2.%20Battery_Uniform_Distribution_Discharge_Room_Temp_DataSet_2Post.zip?download=1","size_mb":120.1,"md5":"aa53dce833e0ce7ee75376846dec4e59"},
+    {"name":"3. Battery_Uniform_Distribution_Variable_Charge_Room_Temp_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/3.%20Battery_Uniform_Distribution_Variable_Charge_Room_Temp_DataSet_2Post.zip?download=1","size_mb":140.9,"md5":"f7a4bd5502895073f362f09327b323af"},
+    {"name":"4. RW_Skewed_High_40C_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/4.%20RW_Skewed_High_40C_DataSet_2Post.zip?download=1","size_mb":59.2,"md5":"b871415f3dc1da96f0f8848e66162767"},
+    {"name":"5. RW_Skewed_High_Room_Temp_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/5.%20RW_Skewed_High_Room_Temp_DataSet_2Post.zip?download=1","size_mb":89.8,"md5":"9a0fabc687ae3a8d990c9d6f2f0412d4"},
+    {"name":"6. RW_Skewed_Low_40C_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/6.%20RW_Skewed_Low_40C_DataSet_2Post.zip?download=1","size_mb":94.4,"md5":"120d9f075fcd3672d76ac625324234f8"},
+    {"name":"7. RW_Skewed_Low_Room_Temp_DataSet_2Post.zip","url":"https://zenodo.org/records/15277374/files/7.%20RW_Skewed_Low_Room_Temp_DataSet_2Post.zip?download=1","size_mb":114.8,"md5":"14130c74dd2caa3c6fbda83df26eb55d"}
+  ],
+  "note": "Archive sizes and MD5 values are transcribed from the Zenodo record page. Verify them after downloading. Do not assume cell eligibility from group labels alone; inspect each .mat file and predeclare exclusions."
+}

@@ -1,0 +1,14 @@
+[project]
+name = "socdt"
+version = "1.0.0"
+description = "Bias-dependent detectability and calibration transfer of reported-SOC manipulation in battery digital-twin monitoring"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+readme = "README.md"
+
+[tool.setuptools]
+packages = ["socdt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

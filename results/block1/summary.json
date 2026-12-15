@@ -1,0 +1,42 @@
+{
+  "eligible_cells": [
+    "RW1",
+    "RW4",
+    "RW5",
+    "RW6",
+    "RW8"
+  ],
+  "excluded": [
+    {
+      "cell": "RW2",
+      "exclusion_reason": "Q3_voltage_window;E1_temperature_valid"
+    },
+    {
+      "cell": "RW3",
+      "exclusion_reason": "E1_temperature_valid;predeclared"
+    },
+    {
+      "cell": "RW7",
+      "exclusion_reason": "Q1_time_monotonic"
+    }
+  ],
+  "n_episodes": 1758,
+  "n_samples": 341978,
+  "twin_rmse_pp_overall": 2.662471173725538,
+  "rep_rmse_pp_overall": 1.0291528801095318,
+  "resid_mean_pp": -1.584746615436829,
+  "resid_sd_pp": 1.247053439270567,
+  "twin_rmse_pp_macro_cell": 2.2129793389642316,
+  "rep_rmse_pp_macro_cell": 0.7741652713699985,
+  "twin_rmse_pp_worst_cell": 3.1521217050990704,
+  "rep_rmse_pp_worst_cell": 1.152963289761328,
+  "resid_mean_pp_macro_cell": -1.0005713227604685,
+  "twin_rmse_pp_macro_episode": 2.339687515120551,
+  "rep_rmse_pp_macro_episode": 0.7877558984855834,
+  "residual_definition": "100*(z_rep-z_twin)",
+  "current_convention": "point current for voltage; preceding-bin mean for state propagation",
+  "ocv_normalization": "offline source-cell retrospective reference capacity; target capacity remains causal",
+  "ecm_pulse_covariate": "fade_causal",
+  "runtime_s": 42.4,
+  "nested_loco_generated": true
+}

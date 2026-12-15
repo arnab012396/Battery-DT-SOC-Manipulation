@@ -1,0 +1,1 @@
+Completed audit_v3 results and current source snapshot. Raw and processed data not included; their current processed-file hashes are recorded in results/run_manifest.json. Historical README and manuscript documents intentionally excluded. Statistical interpretation and literature-priority verification remain separate from successful software execution.

@@ -1,0 +1,52 @@
+# Study configuration. Every rule here was fixed before any detector was run on NASA data.
+study:
+  title: "Bias-Dependent Detectability and Calibration Transfer of Reported-SOC Manipulation in Battery Digital-Twin Monitoring"
+  seed: 20261208
+
+data:
+  raw_dir: data/raw/nasa          # extracted Zenodo archives 2 and 3 (not committed)
+  processed_dir: data/processed
+  grid_dt_s: 10
+  zenodo_doi: 10.5281/zenodo.15277374
+  archives:
+    "2": {md5: aa53dce833e0ce7ee75376846dec4e59, cells: [RW3, RW4, RW5, RW6], regime: full_recharge}
+    "3": {md5: f7a4bd5502895073f362f09327b323af, cells: [RW1, RW2, RW7, RW8], regime: variable_recharge}
+
+exclusion_rules:
+  predeclared_cells: [RW3, RW20]          # carried over from the V4-V6 source checks
+  E1_max_invalid_temperature_fraction: 0.05
+  A1_anchor: full_cc_cv_charge_only       # nominal 4.2 V CV; operational minimum 4.19 V
+  A1_cv_voltage_min_v: 4.19
+  A1_taper_current_max_a: 0.0105
+  Q1_checks: [experiment_time_within_step, relative_time_within_step, experiment_time_between_steps]
+  min_episode_duration_s: 600
+  min_anchor_episodes_per_cell: 20
+
+bms_surrogate:                            # reported-SOC channel
+  gain_sd: 0.005                          # Hall-sensor class gain error (per cell, fixed)
+  offset_sd_a: 0.005                      # 5 mA offset (per cell, fixed)
+  quantisation: 0.001                     # 0.1 % SOC resolution
+  capacity: last_reference_causal
+
+twin:
+  ecm: 2RC
+  ocv_source: first_low_current_discharge_of_source_cells
+  params: log_linear_in_fade_and_soc
+  ekf: {q_z: 1.0e-9, q_v: 1.0e-7, r_v: 1.0e-4, p0_z: 1.0e-4}
+  capacity: last_reference_causal
+  protocol: leave_one_cell_out            # twin for each target cell is fitted on the other cells only
+
+external:                                 # Block E (block5 in code): external validation, fixed before analysis
+  dataset: "Panasonic 18650PF Li-ion Battery Data (P. Kollmeyer, UW-Madison)"
+  doi: 10.17632/wykht8y7tg.1              # Mendeley Data, CC BY 4.0
+  mirror: https://github.com/fededc88/panasonic-18650pf-data.git
+  mirror_commit: 6d720489c9b5b95624e448d44e8e2c0e48bdacaf
+  raw_dir: data/raw/panasonic
+  chemistry: NCA (one cell, 2.9 Ah nominal)
+  regimes: [T+25, T+10, T+0, T-10, T-20, Trise-20, Trise+10]   # fixed ambient temperatures + drifting-temperature runs
+  anchor: "A1-P: preceding 1C CC-CV charge ended >= 4.17 V, taper <= 0.10 A, no discharge in between; A1-V fallback: file starts at rest with V >= 4.10 V"
+  capacity_reference: 1C CC-CV charge capacity at 25 degC after a 25 degC discharge to 2.5 V
+  resampling: 10 s grid, exact charge, bin-mean voltage and temperature (drive cycles change current every second)
+  ocv_source: C/20 discharge branch at 25 degC + IR correction with the 25 degC HPPC DC resistance
+  params: log_linear_in_arrhenius_temperature_and_soc     # same 2-RC model and bounds as Block A
+  twin_protocol: leave_one_temperature_out                # HPPC of the target temperature never used
